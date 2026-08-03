@@ -12,5 +12,14 @@ public class Balloon extends Aircraft{
         System.out.println("Tower says: Balloon#" + p_name + "(" + p_id + ") registered to weather tower.");
         this.registerTower(new WeatherTower());
     }
-    public void updateConditions(){}
+    public void updateConditions()
+    {
+		String weather = WeatherProvider.getWeatherProvider().getCurrentWeather(coordinates);
+		switch (weather) {
+				case "RAIN" -> {}
+				case "FOG" -> {}
+				case "SUN" -> {}
+				case "SNOW" -> {}
+		    }
+    }
 }

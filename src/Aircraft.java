@@ -10,10 +10,7 @@ public class Aircraft extends Flyable
         this.name = p_name;
         this.coordinates = p_coordinate;
     }
-    public void updateConditions()
-    {
-        
-    }
+    public void updateConditions(){}
     public void registerTower(WeatherTower p_tower)
     {
         this.register(this);

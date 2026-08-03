@@ -1,24 +1,36 @@
 package src;
 public class Coordinates {
-    private int p_longitude;
-    private int p_latitude;
-    private int p_height;
+    private int longitude;
+    private int latitude;
+    private int height;
     public Coordinates(int p_longitude, int p_latitude, int p_height)
     {
-        this.p_longitude = p_longitude;
-        this.p_latitude = p_latitude;
-        this.p_height = p_height;
+        this.longitude = p_longitude;
+        this.latitude = p_latitude;
+        this.height = p_height;
     }
     public int getLongitude()
     {
-        return (this.p_longitude);
+        return (this.longitude);
     }
     public int getLatitude()
     {
-        return (this.p_latitude);
+        return (this.latitude);
     }
     public int getHeight()
     {
-        return (this.p_height);
+        return (this.height);
+    }
+    public void setLongitude(int p_longitude)
+    {
+        this.longitude = p_longitude;
+    }
+    public void setLatitude(int p_latitude)
+    {
+        this.latitude = p_latitude;
+    }
+    public void setHeight(int p_height)
+    {
+        this.height = p_height;
     }
 }

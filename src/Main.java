@@ -7,13 +7,15 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+    static List<Aircraft> aircraft = new ArrayList<>();
+    static int Iter = 0;
     public static List<Aircraft> parsing(String data)
     {
         String parse[] = data.split("\n");
-        List<Aircraft> aircraft = new ArrayList<>();
         String tmp[];
+        Iter = Integer.parseInt(parse[0]);
         AircraftFactory aircraftFactory = new AircraftFactory();
-        String test = WeatherProvider.;
+        String test = WeatherProvider.getWeatherProvider().getCurrentWeather();
         for (int i = 1; i < parse.length; i++)
         {
             tmp = parse[i].split(" ");
@@ -24,6 +26,23 @@ public class Main {
             aircraft.add((Aircraft)aircraftFactory.newAircraft(type, name, coordinates));
         }
         return (aircraft);
+    }
+    public static int operation()
+    {
+        for (int i = 0; i < aircraft.size(); i++)
+        {
+            aircraft.get(i).coordinates
+            i++;
+        }
+    }
+    public static int Simulation()
+    {
+        int i = 0;
+        while (i < Iter)
+        {
+            
+        }
+        return (1);
     }
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
