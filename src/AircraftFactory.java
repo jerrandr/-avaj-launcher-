@@ -11,6 +11,7 @@ public class AircraftFactory
                 case "Helicopter" -> tmp =  new Helicopter(id, p_name, p_coordinates);
                 default -> System.out.println("unknown aircraft");
             }
+        id++;
         return (tmp);
     }
 }

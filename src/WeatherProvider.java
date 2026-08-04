@@ -11,6 +11,6 @@ public class WeatherProvider
     public String getCurrentWeather(Coordinates p_coordinates)
     {
         int sum =  p_coordinates.getHeight() + p_coordinates.getLatitude() + p_coordinates.getLongitude();
-        return (weather[(sum % 4)]);
+        return (weather[ Math.abs(sum % 4)]);
     }
 }

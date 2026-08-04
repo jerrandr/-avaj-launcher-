@@ -31,6 +31,9 @@ public class Coordinates {
     }
     public void setHeight(int p_height)
     {
-        this.height = p_height;
+        if (p_height > 100)
+            this.height = 100;
+        else
+            this.height = p_height;
     }
 }

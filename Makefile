@@ -10,8 +10,9 @@ exec:
 	@java -cp Class src.Main
 
 clean:
-	@clear
 	@echo "Cleaning..."
+	@rm -f simulation.txt
+	@clear
 	@rm -rf Class
 
 .PHONY: all clean build exec
