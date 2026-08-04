@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Main {
     static List<Aircraft> aircraft = new ArrayList<>();
     static int Iter = 0;
-
+    static Tower tower = new Tower();
     public static void parsing(String data)
     {
         String parse[] = data.split("\n");
@@ -25,7 +25,8 @@ public class Main {
             String name = tmp[1];
             int pt[] = {Integer.parseInt(tmp[2]), Integer.parseInt(tmp[3]), Integer.parseInt(tmp[4])};
             Coordinates coordinates = new Coordinates(pt[0], pt[1], pt[2]);
-            aircraft.add((Aircraft)aircraftFactory.newAircraft(type, name, coordinates));
+            // aircraft.add((Aircraft)aircraftFactory.newAircraft(type, name, coordinates));
+            tower.register(aircraftFactory.newAircraft(type, name, coordinates));
         }
     }
     public static void Simulation()
@@ -33,9 +34,9 @@ public class Main {
         int i = 0;
         while (i < Iter)
         {
-            for (int j = 0; j < aircraft.size(); j++)
+            for (int j = 0; j < tower.getList().size(); j++)
             {
-                aircraft.get(j).updateConditions();
+                tower.getList().get(j).updateConditions();
                 j++;
             }
             i++;

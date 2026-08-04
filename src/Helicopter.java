@@ -37,6 +37,7 @@ public class Helicopter extends Aircraft {
         if (p_coordinate.getHeight() <= 0)
         {
             Main.outputFile("Tower says: Helicopter#" + p_name + "(" + p_id + ") unregistered from weather tower.");
+            Main.tower.unregister(this);
             this.unregister(this);
         }
     }

@@ -1,5 +1,5 @@
 all: clean build exec
-
+C = $1
 build:
 	@echo "Building..."
 	@mkdir -p Class
@@ -15,4 +15,9 @@ clean:
 	@clear
 	@rm -rf Class
 
-.PHONY: all clean build exec
+push:
+	@git add .
+	@git commit -m "$(C)"
+	@git push
+
+.PHONY: all clean build exec push
