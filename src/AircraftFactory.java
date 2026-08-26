@@ -9,7 +9,7 @@ public class AircraftFactory
                 case "Balloon" -> tmp =  new Balloon(id, p_name, p_coordinates);
                 case "JetPlane" -> tmp =  new JetPlane(id, p_name, p_coordinates);
                 case "Helicopter" -> tmp =  new Helicopter(id, p_name, p_coordinates);
-                default -> throw new MyException("unknown aircraft");
+                default -> throw new ErrorHandling("unknown aircraft");
             }
         id++;
         return (tmp);
