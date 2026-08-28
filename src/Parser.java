@@ -24,9 +24,11 @@ public class Parser {
 		String tmp[];
 		try {
 			Main.Iter = Integer.parseInt(parse[0]);
-
+			if (Main.Iter <= 0) {
+				throw new ErrorHandling("The number of iterations must be a positive integer");
+			}
 		} catch (NumberFormatException e) {
-			throw new ErrorHandling("There was an format error on the scenario file");
+			throw new ErrorHandling("The number of iterations must be a positive integer and must be between 1 and 2147483647");
 		}
 		for (int i = 1; i < parse.length; i++) {
 			tmp = parse[i].split(" ");
@@ -40,7 +42,6 @@ public class Parser {
 			}
 			if (!errorHandler.MyIsDigit(res))
 				throw new ErrorHandling("The coordination must be an integer");
-
 			try {
 				int pt[] = { Integer.parseInt(tmp[2]), Integer.parseInt(tmp[3]), Integer.parseInt(tmp[4]) };
 				Coordinates coordinates = new Coordinates(pt[0], pt[1], pt[2]);

@@ -22,6 +22,9 @@ public class Balloon extends Aircraft {
 						"Balloon#" + p_name + "(" + p_id + "): " + "Let's enjoy the good weather and take some pics.");
 				p_coordinate.setLongitude(p_coordinate.getLongitude() + 2);
 				p_coordinate.setHeight(p_coordinate.getHeight() + 4);
+				if (p_coordinate.getHeight() > 100) {
+					p_coordinate.setHeight(100);
+				}
 			}
 			case "RAIN" -> {
 				Main.outputFile("Balloon#" + p_name + "(" + p_id + "): " + "Damn you rain! You messed up my balloon");

@@ -21,14 +21,23 @@ public class Helicopter extends Aircraft {
 				Main.outputFile("Helicopter#" + p_name + "(" + p_id + "): " + "This is hot");
 				p_coordinate.setLongitude(p_coordinate.getLongitude() + 10);
 				p_coordinate.setHeight(p_coordinate.getHeight() + 2);
+				if (p_coordinate.getHeight() > 100) {
+					p_coordinate.setHeight(100);
+				}
 			}
 			case "RAIN" -> {
 				Main.outputFile("Helicopter#" + p_name + "(" + p_id + "): " + "Damn you rain!");
 				p_coordinate.setHeight(p_coordinate.getHeight() + 5);
+				if (p_coordinate.getHeight() > 100) {
+					p_coordinate.setHeight(100);
+				}
 			}
 			case "FOG" -> {
 				Main.outputFile("Helicopter#" + p_name + "(" + p_id + "): " + "I can't see");
 				p_coordinate.setHeight(p_coordinate.getHeight() + 1);
+				if (p_coordinate.getHeight() > 100) {
+					p_coordinate.setHeight(100);
+				}
 			}
 			case "SNOW" -> {
 				Main.outputFile("Helicopter#" + p_name + "(" + p_id + "): " + "My rotor is going to freeze!");

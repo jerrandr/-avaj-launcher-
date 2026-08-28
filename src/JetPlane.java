@@ -21,6 +21,9 @@ public class JetPlane extends Aircraft {
 				Main.outputFile("JetPlane#" + p_name + "(" + p_id + "): " + "A Good day");
 				p_coordinate.setLongitude(p_coordinate.getLongitude() + 10);
 				p_coordinate.setHeight(p_coordinate.getHeight() + 2);
+				if (p_coordinate.getHeight() > 100) {
+					p_coordinate.setHeight(100);
+				}
 			}
 			case "RAIN" -> {
 				Main.outputFile("JetPlane#" + p_name + "(" + p_id + "): " + "I'm safe");

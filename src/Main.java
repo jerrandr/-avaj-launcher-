@@ -12,7 +12,7 @@ import java.util.Scanner;
 public class Main {
 	static List<Aircraft> aircraft = new ArrayList<>();
 	static int Iter = 0;
-	static Tower tower = new Tower();
+	static WeatherTower tower = new WeatherTower();
 
 	public static void Simulation() {
 		int i = 0;
