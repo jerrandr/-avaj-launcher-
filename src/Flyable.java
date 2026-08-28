@@ -1,6 +1,6 @@
 package src;
 
-abstract class Flyable extends Tower {
+abstract class Flyable {
 	protected WeatherTower weatherTower;
 
 	abstract void updateConditions();

@@ -1,7 +1,15 @@
 package src;
 public class AircraftFactory
 {
-    private static long id = 0;
+    private static final AircraftFactory instance = new AircraftFactory();
+    private long id = 0;
+
+    private AircraftFactory() {}
+
+    public static AircraftFactory getInstance() {
+        return instance;
+    }
+
     public Flyable newAircraft(String p_type, String p_name, Coordinates p_coordinates)
     {
         Aircraft tmp = null;

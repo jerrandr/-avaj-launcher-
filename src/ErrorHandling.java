@@ -14,7 +14,6 @@ public class ErrorHandling extends RuntimeException {
 			}
 			try {
 				Integer.parseInt(str.get(i));
-				return true;
 			} catch (NumberFormatException e) {
 				return false;
 			}

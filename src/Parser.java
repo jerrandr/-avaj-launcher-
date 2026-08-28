@@ -10,12 +10,11 @@ public class Parser {
 	private ErrorHandling errorHandler = new ErrorHandling();
 
 	private void CreateAllAircraft() {
-		AircraftFactory aircraftFactory = new AircraftFactory();
 
 		for (int i = 0; i < AllCoordinates.size(); i++) {
 			String type = typeMap.get(i)[0];
 			String name = typeMap.get(i)[1];
-			Main.tower.register(aircraftFactory.newAircraft(type, name, AllCoordinates.get(i)));
+			Main.tower.register(AircraftFactory.getInstance().newAircraft(type, name, AllCoordinates.get(i)));
 		}
 	}
 

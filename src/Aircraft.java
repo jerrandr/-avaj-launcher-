@@ -15,6 +15,6 @@ public class Aircraft extends Flyable {
 	}
 
 	public void registerTower(WeatherTower p_tower) {
-		this.register(this);
+		weatherTower = p_tower;
 	}
 }

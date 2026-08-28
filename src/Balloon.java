@@ -13,7 +13,8 @@ public class Balloon extends Aircraft {
 		Main.outputFile("Tower says: Balloon#" + p_name + "(" + p_id + ") registered to weather tower.");
 		this.registerTower(new WeatherTower());
 	}
-
+	
+	@Override
 	public void updateConditions() {
 		String weather = WeatherProvider.getWeatherProvider().getCurrentWeather(coordinates);
 		switch (weather) {
@@ -43,7 +44,7 @@ public class Balloon extends Aircraft {
 		if (p_coordinate.getHeight() <= 0) {
 			Main.outputFile("Tower says: Balloon#" + p_name + "(" + p_id + ") unregistered from weather tower.");
 			Main.tower.unregister(this);
-			this.unregister(this);
+			weatherTower.unregister(this);
 		}
 	}
 }
