@@ -29,6 +29,8 @@ public class Parser {
 		} catch (NumberFormatException e) {
 			throw new ErrorHandling("The number of iterations must be a positive integer and must be between 1 and 2147483647");
 		}
+		if (parse.length < 2)
+			throw new ErrorHandling("There is no aircraft in the scenario file");
 		for (int i = 1; i < parse.length; i++) {
 			tmp = parse[i].split(" ");
 			if (tmp.length != 5)
