@@ -11,9 +11,11 @@ public class Aircraft extends Flyable {
 		this.coordinates = p_coordinate;
 	}
 
+	@Override
 	public void updateConditions() {
 	}
 
+	@Override
 	public void registerTower(WeatherTower p_tower) {
 		weatherTower = p_tower;
 	}
