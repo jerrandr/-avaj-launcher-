@@ -1,4 +1,5 @@
-package src;
+package  src;
+
 public class Coordinates {
     private int longitude;
     private int latitude;

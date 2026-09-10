@@ -1,8 +1,7 @@
-package src;
-
+package  src;
 public class Balloon extends Aircraft {
-	private long p_id;
-	private String p_name;
+	private final long p_id;
+	private final String p_name;
 	Coordinates p_coordinate;
 
 	public Balloon(long p_id, String p_name, Coordinates p_coordinate) {
@@ -17,6 +16,13 @@ public class Balloon extends Aircraft {
 	@Override
 	public void updateConditions() {
 		String weather = WeatherProvider.getWeatherProvider().getCurrentWeather(coordinates);
+		if (p_coordinate.getHeight() <= 0) {
+			Main.outputFile("Tower says: Balloon#" + p_name + "(" + p_id + ") landing");
+			Main.outputFile("Tower says: Balloon#" + p_name + "(" + p_id + ") unregistered from weather tower.");
+			Main.tower.unregister(this);
+			weatherTower.unregister(this);
+			return;
+		}
 		switch (weather) {
 			case "SUN" -> {
 				Main.outputFile(
@@ -42,6 +48,7 @@ public class Balloon extends Aircraft {
 			}
 		}
 		if (p_coordinate.getHeight() <= 0) {
+			Main.outputFile("Tower says: Balloon#" + p_name + "(" + p_id + ") landing");
 			Main.outputFile("Tower says: Balloon#" + p_name + "(" + p_id + ") unregistered from weather tower.");
 			Main.tower.unregister(this);
 			weatherTower.unregister(this);

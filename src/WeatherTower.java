@@ -1,7 +1,7 @@
-package src;
+package  src;
 
 public class WeatherTower extends Tower {
-	private WeatherProvider weatherProvider = WeatherProvider.getWeatherProvider();
+	private final WeatherProvider weatherProvider = WeatherProvider.getWeatherProvider();
 
 	public String getWeather(Coordinates p_coordinates) {
 		return weatherProvider.getCurrentWeather(p_coordinates);

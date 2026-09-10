@@ -1,7 +1,9 @@
-package src;
+package  src;
+ 
+import java.util.concurrent.ThreadLocalRandom;
 
 public class WeatherProvider {
-	private String[] weather = { "RAIN", "FOG", "SUN", "SNOW" };
+	private final String[] weather = { "RAIN", "FOG", "SUN", "SNOW" };
 
 	private WeatherProvider() {
 	}
@@ -12,8 +14,9 @@ public class WeatherProvider {
 		return (weatherProvider);
 	}
 
+
 	public String getCurrentWeather(Coordinates p_coordinates) {
-		int sum = p_coordinates.getHeight() + p_coordinates.getLatitude() + p_coordinates.getLongitude();
-		return (weather[Math.abs(sum % 4)]);
+    	int index = ThreadLocalRandom.current().nextInt(weather.length);
+    	return weather[index];
 	}
 }

@@ -1,4 +1,5 @@
-package src;
+package  src;
+
 public class AircraftFactory
 {
     private static final AircraftFactory instance = new AircraftFactory();

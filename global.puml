@@ -74,7 +74,7 @@ class AircraftFactory <<Singleton>>
 Tower <|-- WeatherTower
 Tower -o Flyable
 Coordinates -* Aircraft
-Flyable <|.. Aircraft 
+Flyable <|.. Aircraft
 Aircraft <|-- Helicopter
 Aircraft <|-- JetPlane
 Aircraft <|-- Balloon

@@ -1,10 +1,11 @@
-package src;
+package  src;
+
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Tower {
-	private List<Flyable> observers = new ArrayList<>();
+	private final List<Flyable> observers = new ArrayList<>();
 
 	public void register(Flyable p_flyable) {
 		observers.add(p_flyable);

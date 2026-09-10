@@ -1,6 +1,6 @@
-package src;
+package  src;
 
-public class Aircraft extends Flyable {
+public class Aircraft extends  Flyable {
 	protected long id;
 	protected String name;
 	protected Coordinates coordinates;

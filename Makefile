@@ -3,7 +3,7 @@ C = $1
 build:
 	@echo "Building..."
 	@mkdir -p Class
-	@javac -d Class -Xdiags:verbose src/*.java
+	@javac -d Class src/*.java
 
 exec:
 	@echo "Executing..."
@@ -15,9 +15,6 @@ clean:
 	@clear
 	@rm -rf Class
 
-push:
-	@git add .
-	@git commit -m "$(C)"
-	@git push
+re: clean build exec
 
-.PHONY: all clean build exec push
+.PHONY: all clean build exec re
